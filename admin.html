@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPS Admin Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#eef2f7;
+}
+
+/* Splash Screen */
+#splash{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#0d2d62;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:#fff;
+    z-index:9999;
+}
+
+#counter{
+    font-size:22px;
+    margin-top:20px;
+}
+
+/* Loading Screen for Buttons */
+#pageLoad{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:#0d2d62;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:#fff;
+    z-index:9999;
+}
+
+/* Header */
+.header{
+    background:#0d2d62;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+}
+
+.right button{
+    padding:8px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    margin-left:8px;
+}
+
+.sound{background:#fff; color:#0d2d62;}
+.logout{background:red; color:#fff;}
+
+/* Marquee */
+.marquee{
+    background:#fff;
+    overflow:hidden;
+    border-top:3px solid #0d2d62;
+    border-bottom:3px solid #0d2d62;
+}
+
+.marquee span{
+    display:inline-block;
+    padding:12px 0;
+    white-space:nowrap;
+    animation:scroll 15s linear infinite;
+    font-weight:bold;
+    color:#0d2d62;
+}
+
+@keyframes scroll{
+    0%{transform:translateX(100%)}
+    100%{transform:translateX(-100%)}
+}
+
+/* Banner */
+.banner img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+/* Cards */
+.dashboard{padding:40px}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    cursor:pointer;
+    position:relative;
+    transition:.3s;
+}
+
+.card:hover{transform:translateY(-6px)}
+
+.card i{
+    font-size:45px;
+    color:#0d2d62;
+    margin-bottom:15px;
+}
+
+.new-badge{
+    position:absolute;
+    background:red;
+    color:#fff;
+    font-size:11px;
+    padding:3px 8px;
+    border-radius:20px;
+    top:10px;
+    right:10px;
+}
+
+/* Responsive */
+@media(max-width:1024px){
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.banner img{height:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+    <img src="lal.png" width="120" style="border-radius:50%">
+    <h2>Welcome to Daffodils School</h2>
+    <div id="counter">Loading 0%</div>
+</div>
+
+<!-- Button Loading Screen -->
+<div id="pageLoad">
+    <h2>Please Wait...</h2>
+    <div id="btnCounter">Loading 0%</div>
+</div>
+
+<!-- Main Content -->
+<div id="main" style="display:none">
+
+<div class="header">
+    <div style="display:flex;align-items:center;gap:15px">
+        <img src="lal.png" class="logo">
+        <div>
+            <h2>Daffodils Public School</h2>
+            <p>User Code: DPS@123</p>
+        </div>
+    </div>
+
+    <div class="right">
+        <button class="logout" onclick="goPage('login.html')">Logout</button>
+    </div>
+</div>
+
+<div class="marquee">
+    <span>📢 Admit Card Coming Soon | Fee Last Date 25 Feb | Result Available | Welcome Admin</span>
+</div>
+
+<div class="banner">
+    <img src="4.png" alt="School Banner">
+</div>
+
+<div class="dashboard">
+    <div class="grid">
+
+        <div class="card" onclick="goPage('come-soon.html')">
+            <i class="fa-solid fa-id-card"></i>
+            <h3>Admit Card A</h3>
+            <span class="new-badge">NEW</span>
+        </div>
+
+        <div class="card" onclick="goPage('come-soon.html')">
+            <i class="fa-solid fa-id-card-clip"></i>
+            <h3>Admit Card B</h3>
+            <span class="new-badge">NEW</span>
+        </div>
+
+        <div class="card" onclick="goPage('fee.html')">
+            <i class="fa-solid fa-money-check-dollar"></i>
+            <h3>Fee Check</h3>
+        </div>
+
+        <div class="card" onclick="goPage('result.html')">
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <h3>Result Check</h3>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+<script>
+// Splash loading 1-100%
+let count=0;
+let counter=document.getElementById("counter");
+let loadInterval=setInterval(()=>{
+    count++;
+    counter.innerText="Loading "+count+"%";
+    if(count>=100){
+        clearInterval(loadInterval);
+        document.getElementById("splash").style.display="none";
+        document.getElementById("main").style.display="block";
+    }
+},30);
+
+// Button loading 1-100%
+function goPage(url){
+    document.getElementById("pageLoad").style.display="flex";
+    let c=0;
+    let btnCounter=document.getElementById("btnCounter");
+    let interval=setInterval(()=>{
+        c++;
+        btnCounter.innerText="Loading "+c+"%";
+        if(c>=100){
+            clearInterval(interval);
+            window.location.href=url;
+        }
+    },50);
+}
+
+</script>
+
+</body>
+</html>

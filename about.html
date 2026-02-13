@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Daffodils Public School</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+body{
+  background:#f5f5f5;
+  scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{background:#fff;}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  flex-wrap:wrap;
+}
+.logo img{
+  width:300px;
+}
+.menu-toggle{
+  display:none;
+  font-size:26px;
+  cursor:pointer;
+}
+.admission-btn{
+  background:#ffcc00;
+  padding:10px 18px;
+  text-decoration:none;
+  color:#000;
+  font-weight:bold;
+  border-radius:4px;
+}
+
+/* NAV */
+nav{background:#083b6a;}
+nav ul{
+  list-style:none;
+  display:flex;
+  justify-content:center;
+}
+nav ul li a{
+  padding:12px 18px;
+  display:block;
+  color:#fff;
+  text-decoration:none;
+}
+nav ul li a:hover,
+nav ul li a.active{
+  background:#0b4d8a;
+}
+
+/* PAGE BANNER */
+.page-banner{
+  background:linear-gradient(135deg,#083b6a,#0b4d8a);
+  color:#fff;
+  padding:40px 20px;
+  text-align:center;
+}
+.page-banner h1{
+  font-size:32px;
+}
+.page-banner p{
+  margin-top:10px;
+  max-width:800px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* MAIN */
+.main-container{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 15px;
+}
+
+/* IMAGE + TEXT SECTION */
+.about-section{
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+  padding:40px;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.about-image img{
+  width:100%;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.about-text h2{
+  color:#083b6a;
+  margin-bottom:15px;
+}
+.about-text p{
+  color:#333;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+.about-text ul{
+  list-style:none;
+  margin-top:15px;
+}
+.about-text ul li{
+  padding:8px 0;
+  border-bottom:1px dashed #ddd;
+  color:#555;
+}
+.about-text ul li::before{
+  content:"- ";
+  color:#ffcc00;
+  font-weight:bold;
+}
+
+/* MISSION / VISION */
+.mission-vision{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:30px;
+}
+
+.mv-box{
+  background:#fff;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+.mv-box h3{
+  color:#083b6a;
+  margin-bottom:15px;
+}
+.mv-box p{
+  line-height:1.6;
+  color:#444;
+}
+
+/* FOOTER */
+footer{
+  background:#083b6a;
+  color:#fff;
+  margin-top:50px;
+}
+.footer-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  text-align:center;
+}
+.footer-inner a{
+  color:#ffcc00;
+  text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .menu-toggle{display:block;}
+  nav ul{display:none;flex-direction:column;}
+  nav ul.show{display:flex;}
+
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .mission-vision{
+    grid-template-columns:1fr;
+  }
+
+  .about-section{
+    padding:25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top-bar">
+  <div class="logo"><img src="logo.png" alt="School Logo"></div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <a href="#" class="admission-btn">Admission 2026</a>
+</div>
+
+<nav>
+<ul id="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html" class="active">About</a></li>
+<li><a href="fee.html">Fee Chack</a></li>
+<li><a href="result.html">Result Chack </a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="login.html">Login School</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- BANNER -->
+<div class="page-banner">
+<h1>About Daffodils School</h1>
+<p>
+Daffodils Public School is dedicated to nurturing young minds through quality
+education, discipline, and values.
+</p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-container">
+
+<div class="about-section">
+
+<div class="about-grid">
+  <!-- IMAGE -->
+  <div class="about-image">
+    <img src="p.png" alt="School Campus">
+  </div>
+
+  <!-- TEXT -->
+  <div class="about-text">
+    <h2>Who We Are</h2>
+    <p>
+      Welcome, Daffodils Public School has been providing quality
+      education with a strong focus on academic excellence, moral values,
+      and overall personality development.
+    </p>
+    <p>
+      Our institution follows modern teaching methodologies while maintaining
+      discipline and traditional values. We aim to prepare students for future
+      challenges with confidence and integrity.
+    </p>
+
+    <ul>
+      <li>Affiliated to CBSE, Dhaka East Champaran Bihar 845418</li>
+      <li>Experienced and dedicated faculty</li>
+      <li>Safe and disciplined learning environment</li>
+      <li>Focus on academics and character Stday</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MISSION & VISION -->
+<div class="mission-vision">
+  <div class="mv-box">
+    <h3>Our Mission</h3>
+    <p>
+      To provide high-quality education that fosters academic excellence,
+      creativity, discipline, and moral values, preparing students to become
+      responsible citizens.
+    </p>
+  </div>
+
+  <div class="mv-box">
+    <h3>Our Vision</h3>
+    <p>
+      To be a leading educational institution recognized for excellence in
+      teaching, learning, and character development at national and global levels.
+    </p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-inner">
+© 2026 Daffodils Public School | <a href="#">Privacy Policy</a>
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

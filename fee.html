@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fee Information | Daffodils Public School</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+body{
+  background:#f5f5f5;
+  scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{background:#fff;}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 20px;
+  flex-wrap:wrap;
+}
+.logo img{width:300px;}
+.menu-toggle{display:none;font-size:26px;cursor:pointer;}
+.admission-btn{
+  background:#ffcc00;
+  padding:10px 18px;
+  text-decoration:none;
+  color:#000;
+  font-weight:bold;
+  border-radius:4px;
+}
+
+/* NAV */
+nav{background:#083b6a;}
+nav ul{
+  list-style:none;
+  display:flex;
+  justify-content:center;
+}
+nav ul li a{
+  padding:12px 18px;
+  display:block;
+  color:#fff;
+  text-decoration:none;
+}
+nav ul li a:hover,
+nav ul li a.active{
+  background:#0b4d8a;
+}
+
+/* BANNER */
+.page-banner{
+  background:linear-gradient(135deg,#083b6a,#0b4d8a);
+  color:#fff;
+  padding:40px 20px;
+  text-align:center;
+}
+.page-banner h1{font-size:32px;}
+.page-banner p{margin-top:10px;}
+
+/* MAIN */
+.main-container{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 15px;
+}
+
+/* CENTER IMAGE */
+.center-image{
+  text-align:center;
+  margin:40px 0;
+}
+.center-image img{
+  max-width:100%;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+/* TEXT LINKS */
+.text-links{
+  margin:60px 0;
+  text-align:center;
+}
+.text-links h2{
+  color:#083b6a;
+  margin-bottom:25px;
+  font-size:24px;
+}
+
+.text-links-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.text-links-grid a{
+  position:relative;
+  font-size:18px;
+  font-weight:bold;
+  color:#083b6a;
+  text-decoration:none;
+  padding:10px 5px;
+  transition:color .3s ease;
+}
+
+/* underline animation */
+.text-links-grid a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0;
+  height:3px;
+  background:#ffcc00;
+  transition:width .4s ease;
+}
+.text-links-grid a:hover::after{
+  width:100%;
+}
+.text-links-grid a:hover{
+  color:#0b4d8a;
+}
+
+/* LAST BANNER IMAGE */
+.last-banner{
+  margin:70px 0 40px;
+  text-align:center;
+}
+.last-banner img{
+  max-width:100%;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+
+/* FOOTER */
+footer{
+  background:#083b6a;
+  color:#fff;
+  margin-top:40px;
+}
+.footer-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  text-align:center;
+}
+.footer-inner a{
+  color:#ffcc00;
+  text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .menu-toggle{display:block;}
+  nav ul{display:none;flex-direction:column;}
+  nav ul.show{display:flex;}
+
+  .text-links-grid{
+    grid-template-columns:1fr;
+  }
+  .text-links-grid a{
+    font-size:16px;
+  }
+}
+@media(min-width:769px) and (max-width:1024px){
+  .text-links-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top-bar">
+  <div class="logo"><img src="logo.png"></div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <a href="admission.html" class="admission-btn">Admission 2026</a>
+</div>
+
+<nav>
+<ul id="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="fee.html" class="active">Fee</a></li>
+<li><a href="result.html">Result </a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="login.html">Login School</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="page-banner">
+<h1>Fee Information</h1>
+<p>Important fee related information for students</p>
+</div>
+
+<div class="main-container">
+
+<!-- CENTER IMAGE -->
+<div class="center-image">
+<img src="r.gif" alt="Fee Information">
+</div>
+
+<!-- 5 TEXT LINKS -->
+<div class="text-links">
+<h2>Fee Details Click To Chack</h2>
+
+<div class="text-links-grid">
+    <a href="https://script.google.com/macros/s/AKfycbyAZn3oA6Hh1L6gRstiBWlu-YWdQOJugYQqE2DVcH-AYToveqx5tvfnKpZbYrquUpob/exec">👉 Monthly Fee Status: 2025-26</a>
+  <a href="https://script.google.com/macros/s/AKfycbxbOPo7cLYdB8rHO9HuGtZThOlSnLo8HrECh-ja64PkorBjBLYnoPbczKxJd7F4Tna2/exec">👉 Monthly Fee Status: 2024-25</a>
+</div>
+</div>
+
+<!-- LAST IMAGE BANNER -->
+<div class="last-banner">
+<img src="5.png" alt="Fee Banner">
+</div>
+
+</div>
+
+<footer>
+<div class="footer-inner">
+© 2026 Daffodils Public School | <a href="#">Privacy Policy</a>
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

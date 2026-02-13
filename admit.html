@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Daffodils Final Admit Card</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Times New Roman;background:#eee;}
+
+/* FORM */
+.form-section{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.form-box{
+background:white;
+padding:25px;
+width:100%;
+max-width:500px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.form-box input{
+width:100%;
+padding:8px;
+margin:6px 0;
+}
+
+.form-box button{
+padding:10px;
+background:black;
+color:white;
+border:none;
+width:100%;
+margin-top:10px;
+cursor:pointer;
+}
+
+/* PREVIEW */
+.preview-section{
+display:none;
+padding:20px;
+}
+
+/* A4 */
+.a4{
+width:210mm;
+height:297mm;
+background:white;
+margin:auto;
+padding:12mm;
+position:relative;
+}
+
+/* INNER BORDER FRAME (Fix Print Cut) */
+.inner-border{
+border:3px solid black;
+height:100%;
+padding:10mm;
+position:relative;
+}
+
+/* WATERMARK */
+.watermark{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+opacity:0.06;
+z-index:0;
+}
+
+.watermark img{
+width:620px;
+}
+
+/* HEADER */
+.header{
+display:flex;
+align-items:center;
+border-bottom:2px solid black;
+padding-bottom:5px;
+z-index:1;
+position:relative;
+}
+
+.logo{
+width:90px;
+margin-right:15px;
+}
+
+.school-text{
+flex:1;
+text-align:center;
+}
+
+.school-text h1{
+font-size:26px;
+text-decoration:underline;
+}
+
+/* TITLE */
+.exam-title{
+text-align:center;
+margin:15px 0;
+z-index:1;
+position:relative;
+}
+
+.exam-title h2{
+border:1px solid black;
+display:inline-block;
+padding:5px 25px;
+border-radius:20px;
+font-weight:normal;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+font-size:14px;
+position:relative;
+z-index:1;
+}
+
+td,th{
+border:1px solid black;
+padding:6px;
+}
+
+.photo{
+width:120px;
+height:150px;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* SCHEDULE */
+.schedule{
+margin-top:10px;
+}
+
+/* SIGN */
+.sign{
+display:flex;
+justify-content:space-between;
+margin-top:35px;
+text-align:center;
+z-index:1;
+position:relative;
+}
+
+.sign img{
+height:55px;
+}
+
+/* ACTION */
+.actions{
+text-align:center;
+margin:20px;
+}
+
+/* PRINT FIX */
+@page{
+size:A4;
+margin:5mm;
+}
+
+@media print{
+body *{visibility:hidden;}
+.preview-section,.preview-section *{visibility:visible;}
+.preview-section{
+position:absolute;
+top:0;
+left:0;
+width:210mm;
+height:297mm;
+}
+.actions{display:none;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FORM -->
+<div class="form-section" id="formSection">
+<div class="form-box">
+<h2>Online Admit Card Form</h2>
+
+<input type="text" id="regNo" placeholder="Registration Number">
+<input type="text" id="className" placeholder="Class">
+<input type="text" id="rollNo" placeholder="Roll Number">
+<input type="text" id="studentName" placeholder="Student Name">
+<input type="text" id="fatherName" placeholder="Father Name">
+<input type="text" id="motherName" placeholder="Mother Name">
+
+<label>Upload Student Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<button onclick="generateAdmit()">Generate Admit Card</button>
+</div>
+</div>
+
+<!-- PREVIEW -->
+<div class="preview-section" id="previewSection">
+
+<div class="a4">
+<div class="inner-border">
+
+<div class="watermark">
+<img src="lal.png">
+</div>
+
+<div class="header">
+<div class="school-text">
+<h1>Daffodils Senior Secondary School</h1>
+<p>Pachpakari Road, Dhaka, Bihar - 845418</p>
+</div>
+</div>
+
+<div class="exam-title">
+<h2>Final Examination 2026 - Admit Card</h2>
+</div>
+
+<table>
+<tr>
+<td><b>Registration No</b></td>
+<td id="p_regNo"></td>
+<td><b>Class</b></td>
+<td id="p_class"></td>
+<td><b>Roll No</b></td>
+<td id="p_roll"></td>
+<td rowspan="6" class="photo" id="p_photo">Photo</td>
+</tr>
+<tr>
+<td><b>Student Name</b></td>
+<td colspan="5" id="p_name"></td>
+</tr>
+<tr>
+<td><b>Father Name</b></td>
+<td colspan="5" id="p_father"></td>
+</tr>
+<tr>
+<td><b>Mother Name</b></td>
+<td colspan="5" id="p_mother"></td>
+</tr>
+<tr>
+<td><b>Examination Centre</b></td>
+<td colspan="5">DAFFODILS PUBLIC SCHOOL, DHAKA</td>
+</tr>
+<tr>
+<td><b>Reporting Time</b></td>
+<td colspan="5">9:00 AM</td>
+</tr>
+</table>
+    
+     <div class="schedule">
+    <table>
+<tr>
+<th>SCHEDULE OF EXAMINTION</th>
+    </tr>
+        </table>
+         </div>
+    
+<!-- EXAM DATE TABLE -->
+<div class="schedule">
+<table>
+<tr>
+<th>Date of Examination</th>
+<th>SITTING - 1ST </th>
+<th>SITTING - 2ND </th>
+</tr>
+<tr><td>01 May 2026</td><td>English</td><td>Friday</td></tr>
+<tr><td>02 May 2026</td><td>Hindi</td><td>Saturday</td></tr>
+<tr><td>04 May 2026</td><td>Mathematics</td><td>Monday</td></tr>
+<tr><td>05 May 2026</td><td>Science</td><td>Tuesday</td></tr>
+<tr><td>06 May 2026</td><td>Social Science</td><td>Wednesday</td></tr>
+</table>
+</div>
+
+    <div class="instructions">
+        <b># General instructions :</b>
+        <ul>
+            <li>*Arrive at the school before the reporting time.</li>
+            <li>*Studants strictly obey rhe rule of examination and maintain dlscipline.</li>
+            <li>*Use Only Blue or black ball pen for writing your answers</li>
+            <li>* Cell Phone, calculators, Watch calculators, Digital Watches or any Electronic Gadgetes are not allowed in the examination hall.</li>
+            <li>*Studant Must Write own roll no and class Give On The Admit Card.</li>
+        </ul>
+        </div>
+    <div style="position:relative; margin-top:100px; height:120px;">
+
+    <!-- QR Code (Right Side, Signature ke upar) -->
+    <img src="qr.png"
+    style="position:absolute; right:0; top:-80px; width:90px;"> <br><br>
+        
+<div class="sign">
+<div>SIGN. OF PARENT/GUARDIANS</div>
+<div>SIGN OF PRINCIPAL</div>
+</div>
+
+</div>
+</div>
+
+<div class="actions">
+<button onclick="window.print()">Print Admit Card</button>
+</div>
+
+</div>
+
+<script>
+function generateAdmit(){
+
+document.getElementById("formSection").style.display="none";
+document.getElementById("previewSection").style.display="block";
+
+p_regNo.innerText=regNo.value;
+p_class.innerText=className.value;
+p_roll.innerText=rollNo.value;
+p_name.innerText=studentName.value;
+p_father.innerText=fatherName.value;
+p_mother.innerText=motherName.value;
+
+const photo=document.getElementById("photo").files[0];
+if(photo){
+const reader=new FileReader();
+reader.onload=function(e){
+p_photo.innerHTML='<img src="'+e.target.result+'">';
+}
+reader.readAsDataURL(photo);
+}
+
+}
+</script>
+
+</body>
+</html>
